@@ -1,0 +1,139 @@
+:root {
+  --paper: #ffffff;
+  --ink: #2b2b2b;
+  --heading: #555555;
+  --muted: #777777;
+  --pink: #ff1e9c;
+  --link: #3f6fb5;
+  --badge-dark: #555555;
+  --badge-blue: #2e9bd6;
+  --sans: "Inter", Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ---- Sidebar ---- */
+.sidebar { position: sticky; top: 60px; }
+
+.photo {
+  width: 180px;
+  height: 180px;
+  background: var(--pink);
+  padding: 9px;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  margin: 26px 0 12px;
+}
+
+.bio {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+/* Social icons: white glyph on a dark badge */
+.socials { display: flex; flex-wrap: wrap; gap: 9px; }
+.socials a {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #333;
+  border-radius: 8px;
+  transition: background .15s ease;
+}
+.socials a:hover { background: var(--pink); }
+.socials svg { width: 17px; height: 17px; fill: #fff; }
+
+/* ---- Content ---- */
+.content { max-width: 640px; }
+
+.block + .block { margin-top: 48px; }
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0 0 14px;
+}
+
+.content p { margin: 0 0 12px; }
+
+/* wakatime-style badge */
+.badge {
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.badge .left { background: var(--badge-dark); color: #fff; padding: 4px 9px; }
+.badge .right { background: var(--badge-blue); color: #fff; padding: 4px 9px; }
+
+/* lists with bullets */
+.list { list-style: none; padding: 0; margin: 0; }
+.list li {
+  position: relative;
+  padding: 9px 0 9px 20px;
+}
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 18px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #999;
+}
+.list .role { color: var(--muted); }
+
+.more { margin-top: 22px; }
+
+/* ---- Mobile ---- */
+@media (max-width: 720px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 24px;
+  }
+  .sidebar { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socials a { transition: none; }
+}
