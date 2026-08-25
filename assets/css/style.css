@@ -9,6 +9,7 @@ a:hover, a:focus { color: var(--accent-dark); }
 .site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; min-height: 62px; padding: 10px 24px; background: #fff; border-bottom: 2px solid var(--accent-soft); box-shadow: 0 1px 4px rgba(15, 23, 42, .08); }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-avatar { display: grid; width: 40px; height: 40px; place-items: center; color: #fff !important; background: var(--accent); border-radius: 50%; font-size: 12px; font-weight: 700; text-decoration: none; }
+.brand-avatar img { display: block; width: 40px; height: 40px; padding: 2px; object-fit: contain; border-radius: 50%; }
 .brand-name { color: #111827 !important; font-weight: 600; text-decoration: none; }
 .desktop-nav { display: flex; gap: 2px; margin-left: auto; }
 .desktop-nav a, .mobile-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; color: #111827; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; }
@@ -80,7 +81,7 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 16px 32
 
 .bio-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: center; margin-bottom: 24px; }
 .bio-text h3 { margin-top: 0; }
-.bio-photo img { display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 24px; box-shadow: 0 18px 40px rgba(15, 23, 42, .35); }
+.bio-photo img { display: block; width: 100%; height: 360px; object-fit: cover; object-position: center 43%; border-radius: 24px; box-shadow: 0 18px 40px rgba(15, 23, 42, .35); }
 
 .section-title { display: flex; align-items: center; gap: 13px; margin-bottom: 8px; }
 .section-title h1 { margin: 0; }
@@ -133,7 +134,7 @@ footer p { margin: 0; color: var(--muted); font-size: 14px; }
   .article-page .mermaid { margin: 28px -4px; padding: 22px 10px; border-radius: 12px; }
   .bio-intro { grid-template-columns: 1fr; }
   .bio-photo { order: -1; }
-  .bio-photo img { max-width: 48%; min-height: 176px; }
+  .bio-photo img { width: min(70%, 320px); height: 240px; }
   .article-meta { flex-wrap: wrap; row-gap: 4px; }
   .article-list-card { grid-template-columns: 1fr; }
   .article-list-card > a { min-height: 190px; max-height: 240px; }
