@@ -14,6 +14,10 @@ a:hover, a:focus { color: var(--accent-dark); }
 .desktop-nav a, .mobile-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; color: #111827; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; }
 .desktop-nav a:hover, .mobile-nav a:hover { background: var(--accent-soft); }
 .desktop-nav a[aria-current="page"], .mobile-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+.nav-icon { width: 18px; text-align: center; font-size: 15px; }
+.bio-icon { color: #12a594; }
+.project-icon { color: #e36a2e; }
+.article-icon { color: #4c78d4; }
 .menu-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; margin-left: auto; padding: 8px; border: 0; background: none; cursor: pointer; }
 .menu-toggle span { display: block; width: 24px; height: 2px; background: #111827; border-radius: 2px; transition: transform .25s, opacity .2s; }
 .mobile-nav { display: none; }
