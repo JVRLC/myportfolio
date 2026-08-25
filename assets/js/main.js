@@ -23,18 +23,39 @@ document.querySelectorAll(".mobile-nav a").forEach((link) => {
 if (articlesList && articles.length === 0) articlesEmpty.hidden = false;
 articles.forEach((article) => {
   if (!articlesList) return;
-  const row = document.createElement("tr");
-  const date = document.createElement("td");
-  const source = document.createElement("td");
-  const details = document.createElement("td");
+  const card = document.createElement("article");
+  const imageLink = document.createElement("a");
+  const image = document.createElement("img");
+  const body = document.createElement("div");
+  const meta = document.createElement("p");
+  const title = document.createElement("h2");
   const link = document.createElement("a");
-  date.textContent = article.date;
-  source.textContent = article.source;
+  const description = document.createElement("p");
+  const tags = document.createElement("ul");
+
+  card.className = "article-list-card";
+  imageLink.href = article.url;
+  image.className = "article-list-cover";
+  image.src = article.image;
+  image.alt = `Couverture de l’article « ${article.title} »`;
+  image.loading = "lazy";
+  imageLink.append(image);
+  body.className = "article-list-body";
+  meta.className = "article-list-meta";
+  meta.textContent = `${article.author} · ${article.date}`;
   link.href = article.url;
   link.textContent = article.title;
-  details.append(`${article.language} `, link);
-  row.append(date, source, details);
-  articlesList.append(row);
+  title.append(link);
+  description.textContent = article.description;
+  tags.className = "article-tags";
+  article.tags.forEach((tagName) => {
+    const tag = document.createElement("li");
+    tag.textContent = tagName;
+    tags.append(tag);
+  });
+  body.append(meta, title, description, tags);
+  card.append(imageLink, body);
+  articlesList.append(card);
 });
 
 if (projectsList && projects.length === 0) projectsEmpty.hidden = false;

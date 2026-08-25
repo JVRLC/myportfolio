@@ -4,6 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#5b3ea6" />
+    <meta name="description" content="Article de Serigne MBAYE" id="meta-description" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Article — Serigne MBAYE" id="og-title" />
+    <meta property="og:description" content="Article de Serigne MBAYE" id="og-description" />
+    <meta property="og:image" content="" id="og-image" />
+    <meta property="og:url" content="" id="og-url" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Article — Serigne MBAYE</title>
     <link
       rel="stylesheet"
@@ -20,7 +27,7 @@
       <header class="site-header">
         <div class="brand">
           <a href="index.html" class="brand-avatar" aria-label="Accueil" data-personal="initials"
-            >Serigne MBAYE</a
+            >SM</a
           >
           <a href="index.html" class="brand-name" data-personal="name">Serigne MBAYE</a>
         </div>
@@ -43,14 +50,28 @@
             <h1 id="article-title"></h1>
             <p class="article-description" id="article-description"></p>
             <div class="article-meta">
-              <span id="article-date"></span><span aria-hidden="true">•</span
-              ><span id="article-reading-time"></span>
+              <span id="article-author"></span><span aria-hidden="true">•</span>
+              <time id="article-date"></time><span aria-hidden="true">•</span>
+              <span id="article-reading-time"></span>
             </div>
+            <ul class="article-tags" id="article-tags"></ul>
           </header>
           <img class="article-cover" id="article-cover" alt="" hidden />
+          <nav class="article-toc" id="article-toc" aria-label="Sommaire" hidden>
+            <p>Dans cet article</p>
+            <ol id="article-toc-list"></ol>
+          </nav>
           <article class="prose article-page" id="article-content">
             <p>Chargement de l’article…</p>
           </article>
+          <div class="article-share">
+            <p>Vous avez apprécié cet article ?</p>
+            <a id="linkedin-share" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> Partager sur LinkedIn</a>
+          </div>
+          <nav class="article-pagination" aria-label="Navigation entre les articles">
+            <a id="previous-article" class="previous" hidden></a>
+            <a id="next-article" class="next" hidden></a>
+          </nav>
         </div>
       </main>
 

@@ -24,9 +24,13 @@ automatiquement sur toutes les pages.
 
 ```js
 {
+  slug: "mon-article",
   date: "Août 2026",
+  datetime: "2026-08-01",
+  author: "Serigne MBAYE",
   source: "Publication personnelle",
   language: "🇫🇷",
+  tags: ["JavaScript", "Open source"],
   title: "Titre de mon article",
   description: "Une phrase courte qui présente l’article.",
   image: "assets/images/mon-article.jpg",
