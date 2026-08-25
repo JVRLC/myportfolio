@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <meta name="description" content="Portfolio de Serigne MBAYE" />
+    <meta name="theme-color" content="#5b3ea6" />
+    <title>Serigne MBAYE</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <a href="index.html" class="brand-avatar" aria-label="Accueil" data-personal="initials">SM</a>
+          <a href="index.html" class="brand-name" data-personal="name">Serigne MBAYE</a>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Navigation principale">
+          <a href="index.html"
+            ><i class="fa-regular fa-user" aria-hidden="true"></i> Bio</a
+          >
+          <a href="projets.html"
+            ><i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+            Projets</a
+          >
+          <a href="articles.html"
+            ><i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+            Articles</a
+          >
+        </nav>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Afficher le menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="mobile-nav" aria-label="Navigation mobile">
+          <a href="index.html"
+            ><i class="fa-regular fa-user" aria-hidden="true"></i> Bio</a
+          >
+          <a href="projets.html"
+            ><i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+            Projets</a
+          >
+          <a href="articles.html"
+            ><i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+            Articles</a
+          >
+        </nav>
+      </header>
+
+      <main>
+        <section class="prose" id="bio">
+          <h1>À propos</h1>
+
+          <div class="bio-intro">
+            <div class="bio-text">
+              <h3>Bonjour 👋</h3>
+              <p>
+                Je suis <strong data-personal="name">Serigne MBAYE</strong>. J’aime construire des
+                produits qui résolvent de vrais problèmes pour leurs
+                utilisateurs. Je suis actuellement <span data-personal="title">développeur logiciel</span> et je
+                travaille sur des applications web modernes.
+              </p>
+              <p>
+                Je crois beaucoup à l’open source et à la collaboration. J’aime
+                explorer de nouvelles idées, apprendre continuellement et
+                contribuer à des projets utiles.
+              </p>
+            </div>
+            <div class="bio-photo">
+              <img
+                src="https://placehold.co/720x560/e9e5f5/5b3ea6?text=Votre+photo"
+                alt="Portrait de Serigne MBAYE"
+              />
+            </div>
+          </div>
+
+          <p>
+            Je ne reste pas uniquement derrière mon écran. J’aime échanger avec
+            les communautés techniques, partager ce que j’apprends et découvrir
+            de nouvelles manières de créer de meilleurs produits.
+          </p>
+          <p>
+            Quand je ne développe pas, je consacre mon temps à mes autres
+            centres d’intérêt. Tu pourras personnaliser ce texte avec ton
+            véritable parcours.
+          </p>
+
+          <h2>Bio courte</h2>
+          <p>
+            <span data-personal="bio">Je suis Serigne MBAYE, développeur logiciel spécialisé dans la création d’applications web simples, robustes et accessibles.</span>
+          </p>
+        </section>
+
+      </main>
+
+      <footer>
+        <div class="socials">
+          <a href="#" aria-label="GitHub" data-social="github"
+            ><i class="fa-brands fa-github"></i
+          ></a>
+          <a href="#" aria-label="LinkedIn" data-social="linkedin"
+            ><i class="fa-brands fa-linkedin"></i
+          ></a>
+          <a href="#" aria-label="E-mail" data-email
+            ><i class="fa-regular fa-envelope"></i
+          ></a>
+        </div>
+        <p>2026 © <span data-personal="name">Serigne MBAYE</span>.</p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+    <script src="assets/js/profile.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

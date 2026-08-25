@@ -1,0 +1,49 @@
+fetch("assets/stuff.yml")
+  .then((response) => {
+    if (!response.ok) throw new Error("Impossible de charger stuff.yml");
+    return response.text();
+  })
+  .then((yaml) => applyProfile(window.jsyaml.load(yaml)))
+  .catch((error) => console.error("Profil non chargé :", error));
+
+function applyProfile(data) {
+  const personal = data.personal || {};
+  const social = data.social || {};
+
+  setText("name", personal.name);
+  setText("initials", personal.initials);
+  setText("title", personal.title);
+  setText("bio", personal.bio);
+  setText("location", personal.location);
+
+  document.querySelectorAll("[data-email]").forEach((link) => {
+    if (!personal.email) {
+      link.hidden = true;
+      return;
+    }
+    link.href = `mailto:${personal.email}`;
+    if (link.dataset.showValue === "true") link.textContent = personal.email;
+  });
+
+  document.querySelectorAll("[data-social]").forEach((link) => {
+    const url = social[link.dataset.social];
+    if (!url) {
+      link.hidden = true;
+      return;
+    }
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  });
+
+  if (personal.name) {
+    document.title = document.title.replace("Serigne MBAYE", personal.name);
+  }
+}
+
+function setText(field, value) {
+  document.querySelectorAll(`[data-personal="${field}"]`).forEach((element) => {
+    if (value) element.textContent = value;
+    else element.hidden = true;
+  });
+}

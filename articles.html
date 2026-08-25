@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="description" content="Articles de Serigne MBAYE" />
+    <meta name="theme-color" content="#5b3ea6" />
+    <title>Articles — Serigne MBAYE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand"><a href="index.html" class="brand-avatar" aria-label="Accueil" data-personal="initials">SM</a><a href="index.html" class="brand-name" data-personal="name">Serigne MBAYE</a></div>
+        <nav class="desktop-nav" aria-label="Navigation principale">
+          <a href="index.html"><i class="fa-regular fa-user" aria-hidden="true"></i> Bio</a>
+          <a href="projets.html"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Projets</a>
+          <a href="articles.html" aria-current="page"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Articles</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-label="Afficher le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="mobile-nav" aria-label="Navigation mobile">
+          <a href="index.html"><i class="fa-regular fa-user" aria-hidden="true"></i> Bio</a>
+          <a href="projets.html"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Projets</a>
+          <a href="articles.html" aria-current="page"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Articles</a>
+        </nav>
+      </header>
+      <main>
+        <section class="prose articles">
+          <h1>Articles</h1>
+          <table><tbody id="articles-list"></tbody></table>
+          <p class="empty-message" id="articles-empty" hidden>Aucun article pour le moment.</p>
+        </section>
+      </main>
+      <footer><p>2026 © <span data-personal="name">Serigne MBAYE</span>.</p></footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+    <script src="assets/js/profile.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>
