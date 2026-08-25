@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#5b3ea6" />
+    <title>Article — Serigne MBAYE</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <a href="index.html" class="brand-avatar" aria-label="Accueil" data-personal="initials"
+            >Serigne MBAYE</a
+          >
+          <a href="index.html" class="brand-name" data-personal="name">Serigne MBAYE</a>
+        </div>
+        <nav class="desktop-nav article-nav" aria-label="Navigation principale">
+          <a href="articles.html"
+            ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Tous les
+            articles</a
+          >
+        </nav>
+      </header>
+
+      <main>
+        <div class="article-shell">
+          <a class="back-link" href="articles.html"
+            ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Retour
+            aux articles</a
+          >
+          <header class="article-header" id="article-header" hidden>
+            <p class="article-label">Article</p>
+            <h1 id="article-title"></h1>
+            <p class="article-description" id="article-description"></p>
+            <div class="article-meta">
+              <span id="article-date"></span><span aria-hidden="true">•</span
+              ><span id="article-reading-time"></span>
+            </div>
+          </header>
+          <img class="article-cover" id="article-cover" alt="" hidden />
+          <article class="prose article-page" id="article-content">
+            <p>Chargement de l’article…</p>
+          </article>
+        </div>
+      </main>
+
+      <footer><p>2026 © <span data-personal="name">Serigne MBAYE</span>.</p></footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+    <script src="assets/js/profile.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script type="module" src="assets/js/article-viewer.js"></script>
+  </body>
+</html>
