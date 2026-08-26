@@ -8,6 +8,10 @@ const articlesEmpty = document.querySelector("#articles-empty");
 const projectsList = document.querySelector("#projects-list");
 const projectsEmpty = document.querySelector("#projects-empty");
 
+const pipelineFigure = document.querySelector(".pipeline-figure");
+const bioIntro = document.querySelector(".bio-intro");
+if (pipelineFigure && bioIntro) bioIntro.after(pipelineFigure);
+
 menuToggle?.addEventListener("click", () => {
   const isOpen = header.classList.toggle("nav-open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));

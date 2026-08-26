@@ -2,10 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Portfolio de Serigne MBAYE" />
     <meta name="theme-color" content="#5b3ea6" />
     <title>Serigne MBAYE</title>
@@ -22,20 +19,38 @@
     <div class="page">
       <header class="site-header">
         <div class="brand">
-          <a href="index.html" class="brand-avatar" aria-label="Accueil"><img src="assets/images/car-rapide-avatar-v2.png" alt="" width="40" height="40" /></a>
-          <a href="index.html" class="brand-name" data-personal="name">Serigne MBAYE</a>
+          <a href="index.html" class="brand-avatar" aria-label="Accueil"
+            ><img
+              src="assets/images/car-rapide-avatar-v2.png"
+              alt=""
+              width="40"
+              height="40"
+          /></a>
+          <a href="index.html" class="brand-name" data-personal="name"
+            >Serigne MBAYE</a
+          >
         </div>
 
         <nav class="desktop-nav" aria-label="Navigation principale">
           <a href="index.html"
-            ><i class="fa-regular fa-user nav-icon bio-icon" aria-hidden="true"></i> Bio</a
+            ><i
+              class="fa-regular fa-user nav-icon bio-icon"
+              aria-hidden="true"
+            ></i>
+            Bio</a
           >
           <a href="projets.html"
-            ><i class="fa-solid fa-diagram-project nav-icon project-icon" aria-hidden="true"></i>
+            ><i
+              class="fa-solid fa-diagram-project nav-icon project-icon"
+              aria-hidden="true"
+            ></i>
             Projets</a
           >
           <a href="articles.html"
-            ><i class="fa-regular fa-file-lines nav-icon article-icon" aria-hidden="true"></i>
+            ><i
+              class="fa-regular fa-file-lines nav-icon article-icon"
+              aria-hidden="true"
+            ></i>
             Articles</a
           >
         </nav>
@@ -51,14 +66,24 @@
 
         <nav class="mobile-nav" aria-label="Navigation mobile">
           <a href="index.html"
-            ><i class="fa-regular fa-user nav-icon bio-icon" aria-hidden="true"></i> Bio</a
+            ><i
+              class="fa-regular fa-user nav-icon bio-icon"
+              aria-hidden="true"
+            ></i>
+            Bio</a
           >
           <a href="projets.html"
-            ><i class="fa-solid fa-diagram-project nav-icon project-icon" aria-hidden="true"></i>
+            ><i
+              class="fa-solid fa-diagram-project nav-icon project-icon"
+              aria-hidden="true"
+            ></i>
             Projets</a
           >
           <a href="articles.html"
-            ><i class="fa-regular fa-file-lines nav-icon article-icon" aria-hidden="true"></i>
+            ><i
+              class="fa-regular fa-file-lines nav-icon article-icon"
+              aria-hidden="true"
+            ></i>
             Articles</a
           >
         </nav>
@@ -72,15 +97,203 @@
             <div class="bio-text">
               <h3>Bonjour 👋</h3>
               <p>
-                Je suis <strong data-personal="name">Serigne MBAYE</strong>. J’aime construire des
-                produits qui résolvent de vrais problèmes pour leurs
-                utilisateurs. Je suis actuellement <span data-personal="title">développeur logiciel</span> et je
-                travaille sur des applications web modernes.
+                Je suis <strong data-personal="name">Serigne MBAYE</strong>.
+                J’ai une casquette de
+                <strong data-personal="casquette">Data Analyst</strong> après
+                avoir effectué
+                <strong class="text-emphasis">une année d’alternance</strong>
+                dans le cadre de mon
+                <a
+                  href="https://univ-cotedazur.fr/formation/offre-de-formation/bachelor-universitaire-de-technologie-science-des-donnees"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  BUT Science des données</a
+                >, chez
+                <a
+                  href="https://www.mycophyto.fr/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Mycophyto</a
+                >, une start-up deeptech spécialisée dans la régénération des
+                sols.
               </p>
               <p>
-                Je crois beaucoup à l’open source et à la collaboration. J’aime
-                explorer de nouvelles idées, apprendre continuellement et
-                contribuer à des projets utiles.
+                Mon profil ne se limite pas à l’analyse de données : je sais
+                également concevoir et développer des
+                <strong class="text-emphasis">pipelines de données</strong>, de
+                l’extraction depuis différentes sources — ERP, SharePoint ou API
+                — jusqu’à leur transformation et leur chargement dans une base
+                PostgreSQL. Ces compétences me permettent aussi d’intervenir sur
+                des problématiques de Data Engineering.
+              </p>
+              <figure class="pipeline-figure">
+                <div
+                  class="pipeline-diagram"
+                  role="img"
+                  aria-label="Schéma d’un pipeline alimentant PostgreSQL depuis Odoo, SharePoint et plusieurs API"
+                >
+                  <svg viewBox="0 0 1000 500" aria-hidden="true">
+                    <defs>
+                      <marker
+                        id="pipeline-arrowhead"
+                        markerWidth="8"
+                        markerHeight="8"
+                        refX="7"
+                        refY="4"
+                        orient="auto"
+                      >
+                        <path d="M0,0 L8,4 L0,8 Z" fill="#7c68ae" />
+                      </marker>
+                    </defs>
+
+                    <g fill="#fff" stroke="#7c68ae" stroke-width="2">
+                      <rect x="40" y="25" width="190" height="62" rx="10" />
+                      <rect x="285" y="25" width="190" height="62" rx="10" />
+                      <rect x="530" y="25" width="190" height="62" rx="10" />
+                      <rect x="775" y="25" width="190" height="62" rx="10" />
+                    </g>
+                    <g class="pipeline-svg-label" text-anchor="middle">
+                      <text x="135" y="62">Odoo ERP</text>
+                      <text x="380" y="62">SharePoint</text>
+                      <text x="625" y="62">API métier</text>
+                      <text x="870" y="52">
+                        <tspan x="870">NASA POWER</tspan>
+                        <tspan x="870" dy="20">API</tspan>
+                      </text>
+                    </g>
+
+                    <rect
+                      x="20"
+                      y="155"
+                      width="960"
+                      height="150"
+                      rx="14"
+                      fill="#f7f4fd"
+                      stroke="#b7a8dc"
+                      stroke-width="2"
+                      stroke-dasharray="7 5"
+                    />
+                    <text class="pipeline-svg-title" x="42" y="181">
+                      CHARGEMENT
+                    </text>
+                    <g fill="#fff" stroke="#8b7bb8" stroke-width="2">
+                      <rect x="38" y="200" width="168" height="68" rx="9" />
+                      <rect x="227" y="200" width="168" height="68" rx="9" />
+                      <rect x="416" y="200" width="168" height="68" rx="9" />
+                      <rect x="605" y="200" width="168" height="68" rx="9" />
+                      <rect x="794" y="200" width="168" height="68" rx="9" />
+                    </g>
+                    <g class="pipeline-svg-label" text-anchor="middle">
+                      <text x="122" y="240">Odoo Loader</text>
+                      <text x="311" y="240">Export</text>
+                      <text x="500" y="230">
+                        <tspan x="500">SharePoint</tspan>
+                        <tspan x="500" dy="20">Loaders</tspan>
+                      </text>
+                      <text x="689" y="240">API Loader</text>
+                      <text x="878" y="230">
+                        <tspan x="878">Weather</tspan>
+                        <tspan x="878" dy="20">Loader</tspan>
+                      </text>
+                    </g>
+
+                    <g
+                      fill="none"
+                      stroke="#7c68ae"
+                      stroke-width="2.5"
+                      marker-end="url(#pipeline-arrowhead)"
+                    >
+                      <path d="M135 87 V198" />
+                      <path d="M380 87 C380 125 311 145 311 198" />
+                      <path d="M380 87 C380 125 500 145 500 198" />
+                      <path d="M625 87 V198" />
+                      <path d="M870 87 V198" />
+                      <path d="M122 268 C122 340 410 330 455 385" />
+                      <path d="M311 268 C311 325 440 335 475 385" />
+                      <path d="M500 268 V385" />
+                      <path d="M689 268 C689 325 560 335 525 385" />
+                      <path d="M878 268 C878 340 590 330 545 385" />
+                    </g>
+
+                    <g class="pipeline-flow-dot">
+                      <circle r="5" fill="#12a594">
+                        <animateMotion
+                          dur="2.8s"
+                          repeatCount="indefinite"
+                          path="M135 87 V198"
+                        />
+                      </circle>
+                      <circle r="5" fill="#e36a2e">
+                        <animateMotion
+                          dur="3.4s"
+                          repeatCount="indefinite"
+                          path="M500 268 V385"
+                        />
+                      </circle>
+                    </g>
+
+                    <g>
+                      <ellipse
+                        cx="500"
+                        cy="405"
+                        rx="105"
+                        ry="24"
+                        fill="#e8e1f8"
+                        stroke="#5b3ea6"
+                        stroke-width="3"
+                      />
+                      <path
+                        d="M395 405 V454 C395 467 442 477 500 477 C558 477 605 467 605 454 V405"
+                        fill="#f0ecfb"
+                        stroke="#5b3ea6"
+                        stroke-width="3"
+                      />
+                      <ellipse
+                        cx="500"
+                        cy="454"
+                        rx="105"
+                        ry="23"
+                        fill="#f0ecfb"
+                        stroke="#5b3ea6"
+                        stroke-width="3"
+                      />
+                      <text
+                        class="pipeline-svg-db"
+                        x="500"
+                        y="432"
+                        text-anchor="middle"
+                      >
+                        PostgreSQL
+                      </text>
+                      <text
+                        class="pipeline-svg-subtitle"
+                        x="500"
+                        y="451"
+                        text-anchor="middle"
+                      >
+                        schéma raw
+                      </text>
+                    </g>
+                  </svg>
+                </div>
+                <figcaption>
+                  Exemple d’architecture de pipeline de données.
+                </figcaption>
+              </figure>
+              <p>
+                De plus, j’ai effectué
+                <strong class="text-emphasis">un stage de trois mois</strong>
+                chez
+                <a
+                  href="https://www.vev.com/fr/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >VEV Platform Services</a
+                >, une entreprise basée à Londres spécialisée dans les systèmes
+                de gestion de l’énergie (Energy Management Systems). Elle a
+                développé une plateforme permettant de gérer les bornes de
+                recharge pour flottes électriques.
               </p>
             </div>
             <div class="bio-photo">
@@ -104,12 +317,15 @@
             véritable parcours.
           </p>
 
-          <h2>Bio courte</h2>
+          <h2>Bio</h2>
           <p>
-            <span data-personal="bio">Je suis Serigne MBAYE, développeur logiciel spécialisé dans la création d’applications web simples, robustes et accessibles.</span>
+            <span data-personal="bio"
+              >Je suis Serigne MBAYE, développeur logiciel spécialisé dans la
+              création d’applications web simples, robustes et
+              accessibles.</span
+            >
           </p>
         </section>
-
       </main>
 
       <footer>

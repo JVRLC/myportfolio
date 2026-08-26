@@ -13,6 +13,7 @@ function applyProfile(data) {
   setText("name", personal.name);
   setText("initials", personal.initials);
   setText("title", personal.title);
+  setText("casquette", personal.casquette);
   setText("bio", personal.bio);
   setText("location", personal.location);
 
