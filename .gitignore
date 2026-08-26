@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Windows
+Thumbs.db
+
+# Fichiers temporaires et journaux
+*.log
+*.tmp
+*~
