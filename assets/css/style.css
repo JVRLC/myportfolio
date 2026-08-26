@@ -8,8 +8,12 @@ a:hover, a:focus { color: var(--accent-dark); }
 
 .site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; min-height: 62px; padding: 10px 24px; background: #fff; border-bottom: 2px solid var(--accent-soft); box-shadow: 0 1px 4px rgba(15, 23, 42, .08); }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-avatar { display: grid; width: 40px; height: 40px; place-items: center; color: #fff !important; background: var(--accent); border-radius: 50%; font-size: 12px; font-weight: 700; text-decoration: none; }
-.brand-avatar img { display: block; width: 40px; height: 40px; padding: 2px; object-fit: contain; border-radius: 50%; }
+.brand-avatar { position: relative; display: grid; width: 64px; height: 42px; place-items: center; overflow: hidden; color: #fff !important; background: linear-gradient(#eef8ff 0 72%, #e8e1f8 72%); border: 1px solid #ddd5f2; border-radius: 10px; font-size: 12px; font-weight: 700; text-decoration: none; }
+.brand-avatar::after { position: absolute; right: 3px; bottom: 4px; left: 3px; height: 2px; background: repeating-linear-gradient(90deg, #6b7280 0 8px, transparent 8px 13px); content: ""; animation: road-scroll .55s linear infinite; }
+.brand-avatar img { position: relative; z-index: 1; display: block; width: 42px; height: 42px; padding: 2px; object-fit: contain; border-radius: 50%; animation: car-rapide-drive 3.2s ease-in-out infinite; }
+.brand-avatar:hover img { animation-duration: 1.6s; }
+@keyframes car-rapide-drive { 0% { transform: translateX(-58px) translateY(0) rotate(-1deg); } 18% { transform: translateX(-7px) translateY(0) rotate(-1deg); } 48% { transform: translateX(0) translateY(-2px) rotate(1deg); } 78% { transform: translateX(7px) translateY(0) rotate(-1deg); } 100% { transform: translateX(58px) translateY(-1px) rotate(1deg); } }
+@keyframes road-scroll { to { background-position-x: -13px; } }
 .brand-name { color: #111827 !important; font-weight: 600; text-decoration: none; }
 .desktop-nav { display: flex; gap: 2px; margin-left: auto; }
 .desktop-nav a, .mobile-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; color: #111827; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; }
