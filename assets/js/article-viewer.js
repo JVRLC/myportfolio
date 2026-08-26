@@ -45,11 +45,123 @@ function renderArticle(markdown) {
 
   articleHeader.hidden = false;
   document.title = `${metadata.title} — ${metadata.author}`;
+  renderOdooEvolutionVisual();
   renderTableOfContents();
   renderArticleNavigation();
   configureSharing();
   updateMetadata();
-  renderMermaidDiagrams();
+  renderMermaidDiagrams().finally(enhanceCodeBlocks);
+}
+
+async function enhanceCodeBlocks() {
+  const blocks = [...content.querySelectorAll("pre")];
+  if (blocks.length === 0) return;
+
+  let highlighter;
+  try {
+    const module = await import(
+      "https://cdn.jsdelivr.net/npm/highlight.js@11/+esm"
+    );
+    highlighter = module.default;
+  } catch (error) {
+    console.warn("Coloration syntaxique non chargée :", error);
+  }
+
+  const languageNames = {
+    python: "Python",
+    json: "JSON",
+    http: "HTTP",
+    text: "Texte",
+  };
+
+  blocks.forEach((pre) => {
+    const code = pre.querySelector("code");
+    if (!code || pre.parentElement?.classList.contains("code-block")) return;
+
+    const languageClass = [...code.classList].find((name) =>
+      name.startsWith("language-"),
+    );
+    const language = languageClass?.replace("language-", "") || "text";
+    const wrapper = document.createElement("div");
+    const toolbar = document.createElement("div");
+    const label = document.createElement("span");
+    const copyButton = document.createElement("button");
+
+    wrapper.className = "code-block";
+    toolbar.className = "code-toolbar";
+    label.textContent = languageNames[language] || language.toUpperCase();
+    copyButton.type = "button";
+    copyButton.textContent = "Copier";
+    copyButton.setAttribute("aria-label", `Copier le code ${label.textContent}`);
+    copyButton.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(code.textContent);
+      copyButton.textContent = "Copié";
+      window.setTimeout(() => {
+        copyButton.textContent = "Copier";
+      }, 1600);
+    });
+
+    toolbar.append(label, copyButton);
+    pre.before(wrapper);
+    wrapper.append(toolbar, pre);
+    if (highlighter) highlighter.highlightElement(code);
+  });
+}
+
+function renderOdooEvolutionVisual() {
+  if (metadata.slug !== "odoo-api-xml-rpc-json-2") return;
+
+  const visual = document.createElement("section");
+  visual.className = "odoo-evolution-visual";
+  visual.setAttribute("aria-labelledby", "odoo-visual-title");
+  visual.innerHTML = `
+    <div class="odoo-visual-heading">
+      <p>Deux générations d’API · un même cœur</p>
+      <h2 id="odoo-visual-title">Du protocole à l’ORM Odoo</h2>
+    </div>
+    <div class="odoo-visual-scene">
+      <div class="odoo-api-stack odoo-api-legacy">
+        <span class="odoo-version">Odoo 18</span>
+        <strong>XML-RPC</strong>
+        <small>common → uid → object</small>
+      </div>
+      <div class="odoo-flow odoo-flow-left" aria-hidden="true">
+        <span></span>
+      </div>
+      <div class="odoo-orm-core">
+        <span class="odoo-core-top">permissions</span>
+        <strong>ORM Odoo</strong>
+        <small>modèles · règles · métier</small>
+      </div>
+      <div class="odoo-flow odoo-flow-right" aria-hidden="true">
+        <span></span>
+      </div>
+      <div class="odoo-api-stack odoo-api-modern">
+        <span class="odoo-version">Odoo 19+</span>
+        <strong>JSON-2</strong>
+        <small>HTTP · API Key · JSON</small>
+      </div>
+    </div>
+    <p class="odoo-visual-note">Le transport évolue. L’ORM reste le centre de l’intégration.</p>
+  `;
+
+  const firstDiagram = [...content.querySelectorAll("pre")].find((block) =>
+    block.querySelector("code.language-mermaid"),
+  );
+  if (firstDiagram) firstDiagram.before(visual);
+  else content.prepend(visual);
+
+  visual.addEventListener("pointermove", (event) => {
+    const bounds = visual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    visual.style.setProperty("--rotate-x", `${-y * 5}deg`);
+    visual.style.setProperty("--rotate-y", `${x * 7}deg`);
+  });
+  visual.addEventListener("pointerleave", () => {
+    visual.style.removeProperty("--rotate-x");
+    visual.style.removeProperty("--rotate-y");
+  });
 }
 
 function renderTags() {
@@ -66,6 +178,7 @@ function renderTableOfContents() {
   if (headings.length < 2) return;
   const toc = document.querySelector("#article-toc");
   const list = document.querySelector("#article-toc-list");
+  const links = [];
   headings.forEach((heading, index) => {
     const id = slugify(heading.textContent) || `section-${index + 1}`;
     heading.id = id;
@@ -76,8 +189,35 @@ function renderTableOfContents() {
     link.textContent = heading.textContent;
     item.append(link);
     list.append(item);
+    links.push(link);
   });
   toc.hidden = false;
+  observeTableOfContents(headings, links);
+}
+
+function observeTableOfContents(headings, links) {
+  if (!("IntersectionObserver" in window)) return;
+
+  const activate = (id) => {
+    links.forEach((link) => {
+      link.parentElement.classList.toggle(
+        "is-active",
+        link.getAttribute("href") === `#${id}`,
+      );
+    });
+  };
+
+  activate(headings[0].id);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) activate(visible[0].target.id);
+    },
+    { rootMargin: "-90px 0px -68% 0px", threshold: 0 },
+  );
+  headings.forEach((heading) => observer.observe(heading));
 }
 
 function renderArticleNavigation() {
@@ -131,6 +271,8 @@ async function renderMermaidDiagrams() {
   mermaid.initialize({
     startOnLoad: false,
     theme: "base",
+    look: "handDrawn",
+    handDrawnSeed: 18,
     securityLevel: "strict",
     flowchart: { curve: "basis", nodeSpacing: 30, rankSpacing: 38 },
     themeVariables: {

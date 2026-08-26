@@ -19,7 +19,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=2" />
+    <link rel="stylesheet" href="assets/css/style.css?v=8" />
   </head>
   <body>
     <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -55,13 +55,15 @@
             <ul class="article-tags" id="article-tags"></ul>
           </header>
           <img class="article-cover" id="article-cover" alt="" hidden />
-          <nav class="article-toc" id="article-toc" aria-label="Sommaire" hidden>
-            <p>Dans cet article</p>
-            <ol id="article-toc-list"></ol>
-          </nav>
-          <article class="prose article-page" id="article-content">
-            <p>Chargement de l’article…</p>
-          </article>
+          <div class="article-reading-layout">
+            <nav class="article-toc" id="article-toc" aria-label="Sommaire" hidden>
+              <p>Dans cet article</p>
+              <ol id="article-toc-list"></ol>
+            </nav>
+            <article class="prose article-page" id="article-content">
+              <p>Chargement de l’article…</p>
+            </article>
+          </div>
           <div class="article-share">
             <p>Vous avez apprécié cet article ?</p>
             <a id="linkedin-share" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> Partager sur LinkedIn</a>
@@ -79,6 +81,6 @@
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
     <script src="assets/js/profile.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script type="module" src="assets/js/article-viewer.js"></script>
+    <script type="module" src="assets/js/article-viewer.js?v=5"></script>
   </body>
 </html>
