@@ -48,7 +48,6 @@ function renderArticle(markdown) {
   renderOdooEvolutionVisual();
   renderTableOfContents();
   renderArticleNavigation();
-  configureSharing();
   updateMetadata();
   renderMermaidDiagrams().finally(enhanceCodeBlocks);
 }
@@ -234,12 +233,6 @@ function configureArticleLink(link, article, label) {
   link.href = article.url;
   link.append(caption, title);
   link.hidden = false;
-}
-
-function configureSharing() {
-  const url = window.location.href;
-  document.querySelector("#linkedin-share").href =
-    `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 }
 
 function updateMetadata() {
