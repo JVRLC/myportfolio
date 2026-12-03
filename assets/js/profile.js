@@ -1,6 +1,6 @@
-fetch("assets/stuff.yml")
+fetch("assets/data/profile.yml")
   .then((response) => {
-    if (!response.ok) throw new Error("Impossible de charger stuff.yml");
+    if (!response.ok) throw new Error("Impossible de charger profile.yml");
     return response.text();
   })
   .then((yaml) => applyProfile(window.jsyaml.load(yaml)))
@@ -16,6 +16,21 @@ function applyProfile(data) {
   setText("casquette", personal.casquette);
   setText("bio", personal.bio);
   setText("location", personal.location);
+
+  document.querySelectorAll("[data-availability]").forEach((badge) => {
+    const text = badge.querySelector("[data-availability-text]");
+    if (personal.availability) {
+      text.textContent = personal.availability;
+      badge.hidden = false;
+    } else badge.hidden = true;
+  });
+
+  document.querySelectorAll("[data-cv]").forEach((link) => {
+    if (personal.cv) {
+      link.href = personal.cv;
+      link.hidden = false;
+    } else link.hidden = true;
+  });
 
   document.querySelectorAll("[data-email]").forEach((link) => {
     if (!personal.email) {
