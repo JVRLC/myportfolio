@@ -185,7 +185,10 @@ a.shot:hover img { transform: scale(1.015); }
 .avatar { width: clamp(110px, 18vw, 150px); height: auto; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--dark); border-radius: 50%; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .35); }
 
 /* Badge « disponible » */
-.status { display: inline-flex; align-items: center; gap: .6rem; max-width: 100%; padding: .45rem .9rem .45rem .7rem; background: var(--subtle); border-radius: 1rem; font-size: .85rem; line-height: 1.4; }
+.status { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem .85rem .3rem .65rem; color: inherit; background: var(--paper); border: 2px solid var(--dark); border-radius: 999px; font-size: .82rem; font-weight: 600; white-space: nowrap; text-decoration: none; transition: transform .15s, background-color .2s; }
+.status:hover { background: var(--subtle); transform: translateY(-1px); }
+.status-arrow { color: var(--coral); transition: transform .2s; }
+.status:hover .status-arrow { transform: translateX(3px); }
 .status-dot { flex: none; }
 .status-dot { position: relative; width: .55rem; height: .55rem; background: var(--green); border-radius: 50%; }
 .status-dot::after { position: absolute; inset: 0; background: var(--green); border-radius: 50%; content: ""; animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
