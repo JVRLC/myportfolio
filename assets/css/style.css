@@ -138,11 +138,7 @@ a.shot:hover img { transform: scale(1.015); }
 
 /* 5. En-tête, dock, pied de page ------------------------------------------ */
 .nav { position: relative; z-index: 30; background: var(--paper); }
-.nav .container { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; padding-block: 1.5rem; }
-.brand { display: flex; align-items: center; gap: .6rem; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
-.brand-mark { position: relative; display: grid; width: 64px; height: 44px; place-items: center; overflow: hidden; background: var(--subtle); border-radius: .7rem; }
-.brand-mark::after { position: absolute; right: 4px; bottom: 4px; left: 4px; height: 1.5px; background: repeating-linear-gradient(90deg, var(--coral) 0 6px, transparent 6px 11px); content: ""; animation: road .55s linear infinite; }
-.brand-mark img { position: relative; z-index: 1; width: 40px; height: 40px; object-fit: contain; animation: drive 3.2s ease-in-out infinite; }
+.nav .container { display: flex; justify-content: flex-end; align-items: center; padding-block: 1.5rem; }
 .nav-actions { display: flex; align-items: center; gap: 1rem; place-self: end; }
 
 /* Dock de navigation flottant */
@@ -383,8 +379,6 @@ a.shot:hover img { transform: scale(1.015); }
 .js [data-reveal] { opacity: .001; filter: blur(4px); transform: translateY(20px); transition: opacity .45s var(--ease), transform .45s var(--ease), filter .45s var(--ease); transition-delay: var(--reveal-delay, 0ms); }
 .js [data-reveal].is-visible { opacity: 1; filter: none; transform: none; }
 
-@keyframes drive { 0% { transform: translateX(54px); } 22% { transform: translateX(5px); } 50% { transform: translateX(0) translateY(-1.5px); } 78% { transform: translateX(-5px); } 100% { transform: translateX(-54px); } }
-@keyframes road { to { background-position-x: -11px; } }
 @keyframes road-big { to { background-position-x: -24px; } }
 @keyframes ping { 75%, 100% { opacity: 0; transform: scale(2.4); } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(247, 111, 83, .5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(247, 111, 83, 0); } }
@@ -421,7 +415,7 @@ a.shot:hover img { transform: scale(1.015); }
   .pipeline-connector span { top: -7px; left: -2px; animation-name: transfer-mobile; }
 }
 @media (max-width: 640px) {
-  .nav-cta { display: none; }
+  .nav { display: none; } /* le dock suffit sur mobile */
   .intro { grid-template-columns: minmax(0, 1fr); }
   .avatar { order: -1; }
   .name-bus { height: 1.25em; }
