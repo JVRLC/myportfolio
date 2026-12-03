@@ -1,74 +1,114 @@
 # Portfolio
 
+Site statique (HTML, CSS et JavaScript, sans framework) : une page d’accueil,
+une liste de projets, une liste d’articles et une page de lecture commune.
+
 ## Lancer le site
 
-Depuis ce dossier :
+Depuis ce dossier :
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000/>.
+Puis ouvrir <http://localhost:8000/>. Ouvrir les fichiers directement
+(`file://`) ne fonctionne pas : le navigateur bloque le chargement des données
+et des articles.
+
+## Organisation
+
+```text
+index.html                 Accueil (présentation, expériences, formation, compétences)
+projets.html               Liste des projets
+articles.html              Liste des articles
+article.html               Page de lecture commune (article.html?slug=…)
+
+articles/                  Contenu des articles, en Markdown
+
+assets/
+  css/style.css            Tout le design (variables, composants, pages)
+  js/
+    theme.js               Thème clair / sombre (chargé dans <head>)
+    profile.js             Applique profile.yml à la page (nom, e-mail, liens…)
+    main.js                Listes de projets et d’articles, animations
+    article-viewer.js      Rendu des articles (Markdown, sommaire, code, Mermaid)
+  data/
+    profile.yml            Identité, contacts, disponibilité, CV
+    projects.js            Liste des projets
+    articles.js            Liste des articles
+  fonts/                   Junicode (titres), licence OFL incluse
+  images/
+    brand/                 Avatar, car rapide, favicon, image de partage
+    covers/                Couvertures dessinées
+    shots/                 Captures (versions claire et sombre)
+```
 
 ## Modifier les informations personnelles
 
-Modifie uniquement `assets/stuff.yml` pour changer le nom, les initiales, le
-titre, la bio, l’e-mail et les liens sociaux. Ces informations sont chargées
-automatiquement sur toutes les pages.
+Tout se trouve dans `assets/data/profile.yml` :
+
+- `name`, `email` et les liens `social` sont appliqués sur toutes les pages ;
+- `availability` : phrase du badge vert en haut de l’accueil
+  (par exemple « Disponible pour un stage à partir d’avril 2027 »).
+  Laisser vide pour masquer le badge ;
+- `cv` : chemin du CV en PDF (par exemple `assets/cv-serigne-mbaye.pdf`).
+  Laisser vide pour masquer le bouton « Télécharger mon CV ».
+
+Les expériences, la formation et les compétences se modifient directement dans
+`index.html`.
 
 ## Ajouter un article
 
 1. Créer un fichier Markdown dans `articles/`, par exemple `articles/mon-article.md`.
-2. Ouvrir `assets/js/articles.js`.
-3. Ajouter l’article au début de la liste :
+2. Ajouter l’article **au début** de `assets/data/articles.js` : il deviendra
+   l’article affiché dans « Récemment » sur l’accueil.
 
 ```js
 {
   slug: "mon-article",
-  date: "Août 2026",
-  datetime: "2026-08-01",
+  date: "1 décembre 2026",
+  datetime: "2026-12-01",
   author: "Serigne MBAYE",
-  source: "Publication personnelle",
-  language: "🇫🇷",
-  tags: ["JavaScript", "Open source"],
+  tags: ["Python", "Data"],
   title: "Titre de mon article",
   description: "Une phrase courte qui présente l’article.",
-  image: "assets/images/mon-article.jpg",
+  image: "assets/images/covers/mon-article.svg",
   url: "article.html?slug=mon-article",
 },
 ```
 
 Le nom utilisé après `slug=` doit être identique au nom du fichier, sans `.md`.
-Les articles apparaissent dans le même ordre que dans cette liste.
+Pour une image qui suit le thème, `image` accepte aussi
+`{ light: "…-light.jpg", dark: "…-dark.jpg" }`.
 
 ## Ajouter un projet
 
-Ouvre `assets/js/projects.js`, puis ajoute une entrée :
+Ajouter une entrée dans `assets/data/projects.js` :
 
 ```js
 {
   title: "Nom du projet",
+  image: "assets/images/covers/mon-projet.svg",
   description: "Une courte description du projet.",
-  technologies: ["JavaScript", "Open source"],
+  technologies: ["Python", "PostgreSQL"],
   links: [
-    { label: "Code source", url: "https://github.com/profil/projet", icon: "fa-brands fa-github" },
-    { label: "Démo", url: "https://projet.example.com", icon: "fa-solid fa-arrow-up-right-from-square" },
+    { label: "Code source", url: "https://github.com/profil/projet" },
+    { label: "Lire l’article", url: "article.html?slug=mon-article" },
   ],
 },
 ```
 
-### Ajouter des images
+Le premier lien devient le bouton principal.
 
-Place les images dans `assets/images/`. Le champ `image` définit la couverture.
-Dans le contenu Markdown, ajoute une image ainsi :
+## Dans les articles
+
+Image :
 
 ```md
 ![Description de l’image](assets/images/mon-image.jpg)
 ```
 
-### Ajouter un diagramme Mermaid
-
-Utilise un bloc Mermaid dans le fichier Markdown :
+Diagramme Mermaid (dessiné automatiquement, aux couleurs du site) :
 
 ````md
 ```mermaid
@@ -77,22 +117,3 @@ flowchart LR
   B --> C[Publication]
 ```
 ````
-
-Le diagramme sera généré automatiquement dans la page de lecture.
-
-## Organisation
-
-```text
-articles/              Contenu des articles
-assets/css/style.css   Design du site
-assets/images/         Images et couvertures
-assets/stuff.yml       Identité et contacts
-assets/js/articles.js  Liste des articles
-assets/js/projects.js  Liste des projets
-assets/js/profile.js   Chargement des informations personnelles
-assets/js/main.js      Menu mobile et affichage des articles
-article.html           Page commune de lecture
-articles.html          Liste des articles
-projets.html           Liste des projets
-index.html             Page Bio
-```
