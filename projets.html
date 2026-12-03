@@ -2,41 +2,90 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Projets de Serigne MBAYE" />
-    <meta name="theme-color" content="#5b3ea6" />
+    <meta name="theme-color" content="#f76f53" />
     <title>Projets — Serigne MBAYE</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg" />
+    <meta property="og:site_name" content="Serigne MBAYE" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Projets — Serigne MBAYE" />
+    <meta property="og:description" content="Projets de Serigne MBAYE" />
+    <meta property="og:image" content="assets/images/brand/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="assets/js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;display=swap" />
+    <link rel="preload" href="assets/fonts/JunicodeVF-Roman-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/JunicodeVF-Italic-subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="assets/css/style.css?v=8" />
+    <link rel="stylesheet" href="assets/css/style.css?v=11" />
   </head>
   <body>
     <div class="page">
-      <header class="site-header">
-        <div class="brand"><a href="index.html" class="brand-avatar" aria-label="Accueil"><img src="assets/images/car-rapide-avatar-v2.png" alt="" width="40" height="40" /></a><a href="index.html" class="brand-name" data-personal="name">Serigne MBAYE</a></div>
-        <nav class="desktop-nav" aria-label="Navigation principale">
-          <a href="index.html"><i class="fa-regular fa-user nav-icon bio-icon" aria-hidden="true"></i> Bio</a>
-          <a href="projets.html" aria-current="page"><i class="fa-solid fa-diagram-project nav-icon project-icon" aria-hidden="true"></i> Projets</a>
-          <a href="articles.html"><i class="fa-regular fa-file-lines nav-icon article-icon" aria-hidden="true"></i> Articles</a>
-        </nav>
-        <button class="menu-toggle" type="button" aria-label="Afficher le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-        <nav class="mobile-nav" aria-label="Navigation mobile">
-          <a href="index.html"><i class="fa-regular fa-user nav-icon bio-icon" aria-hidden="true"></i> Bio</a>
-          <a href="projets.html" aria-current="page"><i class="fa-solid fa-diagram-project nav-icon project-icon" aria-hidden="true"></i> Projets</a>
-          <a href="articles.html"><i class="fa-regular fa-file-lines nav-icon article-icon" aria-hidden="true"></i> Articles</a>
-        </nav>
-      </header>
+      <nav class="nav" aria-label="En-tête">
+        <div class="container">
+          <a class="brand" href="index.html" aria-label="Accueil">
+            <span class="brand-mark"><img src="assets/images/brand/car-rapide.webp" alt="" width="40" height="40" /></span>
+            <span data-personal="name">Serigne MBAYE</span>
+          </a>
+          <div class="nav-actions">
+            <a class="btn btn-primary nav-cta" href="mailto:" data-email>Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </nav>
       <main>
-        <section class="prose projects-section">
-          <div class="section-title"><span class="title-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span><h1>Projets</h1></div>
-          <p class="section-intro">Une sélection de projets personnels et open source sur lesquels j’ai travaillé.</p>
-          <div class="projects-list" id="projects-list"></div>
+        <header class="container page-hero">
+          <h1 class="title title-lg" data-reveal>Ce que j’ai <em>construit</em></h1>
+          <p class="lead soft" data-reveal>Une sélection de projets en data engineering, en BI et en développement, du pipeline de production à l’outil open source.</p>
+        </header>
+        <section class="container">
+          <div class="project-rows" id="projects-list"></div>
           <p class="empty-message" id="projects-empty" hidden>Aucun projet pour le moment.</p>
         </section>
       </main>
-      <footer><p>2026 © <span data-personal="name">Serigne MBAYE</span>.</p></footer>
+      <footer class="footer">
+        <div class="container">
+          <section class="footer-intro">
+            <a class="footer-title" href="index.html">Parlons de vos données.</a>
+            <p>Un pipeline à fiabiliser, un reporting à automatiser ou un tableau de bord à construire : écrivez-moi.</p>
+          </section>
+          <a class="btn btn-primary btn-paper" href="mailto:" data-email>Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="footer-cols">
+            <section>
+              <h2>Me suivre</h2>
+              <ul class="socials">
+                <li><a href="#" data-social="github" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                <li><a href="#" data-social="linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+                <li><a href="mailto:" data-email aria-label="E-mail"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a></li>
+              </ul>
+            </section>
+            <nav aria-label="Pied de page">
+              <h2>Navigation</h2>
+              <ul><li><a href="index.html">Bio</a></li><li><a href="projets.html">Projets</a></li><li><a href="articles.html">Articles</a></li></ul>
+            </nav>
+            <nav aria-label="Contenus">
+              <h2>À explorer</h2>
+              <ul><li><a href="article.html?slug=qm">QM, agent harness</a></li><li><a href="article.html?slug=pipeline-odoo-sharepoint">Pipeline Odoo → SharePoint</a></li><li><a href="article.html?slug=odoo-api-xml-rpc-json-2">Les API externes d’Odoo</a></li></ul>
+            </nav>
+          </div>
+          <p class="footer-bottom">Conçu et développé par <span data-personal="name">Serigne MBAYE</span> · 2026</p>
+        </div>
+        <div class="circles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </footer>
     </div>
+    <nav class="dock" aria-label="Navigation principale">
+      <a class="dock-item" href="index.html" data-label="Accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a><a class="dock-item" href="projets.html" data-label="Projets" aria-label="Projets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a><a class="dock-item" href="articles.html" data-label="Articles" aria-label="Articles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg></a>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <a class="dock-item" href="#" data-social="github" data-label="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+      <a class="dock-item" href="#" data-social="linkedin" data-label="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+      <a class="dock-item" href="mailto:" data-email data-label="E-mail" aria-label="E-mail"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-item theme-switch" type="button" data-theme-toggle data-label="Thème" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.719 2.082c-2.572 2.028-4.719 5.212-4.719 9.918 0 4.569 1.938 7.798 4.548 9.895-4.829-.705-8.548-4.874-8.548-9.895 0-5.08 3.808-9.288 8.719-9.918zm1.281-2.082c-6.617 0-12 5.383-12 12s5.383 12 12 12c1.894 0 3.87-.333 5.37-1.179-3.453-.613-9.37-3.367-9.37-10.821 0-7.555 6.422-10.317 9.37-10.821-1.74-.682-3.476-1.179-5.37-1.179z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9c1.654 0 3 1.346 3 3s-1.346 3-3 3-3-1.346-3-3 1.346-3 3-3zm0-2c-2.762 0-5 2.238-5 5s2.238 5 5 5 5-2.238 5-5-2.238-5-5-5zm-1-7h2v5h-2zm0 19h2v5h-2zm13-8v2h-5v-2zm-19 0v2h-5v-2zm14.364-6.95l1.414 1.414-3.536 3.536-1.414-1.414zm-13.435 13.435l1.414 1.414-3.536 3.536-1.414-1.414zm16.97 3.536l-1.414 1.414-3.536-3.536 1.414-1.414zm-13.435-13.435l-1.414 1.414-3.536-3.536 1.414-1.414z"/></svg></button>
+    </nav>
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
     <script src="assets/js/profile.js"></script>
-    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/main.js?v=3"></script>
   </body>
 </html>
