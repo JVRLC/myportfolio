@@ -6,13 +6,11 @@
     <meta name="description" content="Cette page n’existe pas." />
     <meta name="theme-color" content="#f76f53" />
     <meta name="robots" content="noindex" />
+    <base href="/myportfolio/" />
     <script>
-      // La page 404 peut s'afficher à n'importe quelle profondeur : on recale les chemins relatifs.
-      (function () {
-        var parts = location.pathname.split("/").filter(Boolean);
-        var root = location.hostname.endsWith("github.io") && parts.length ? "/" + parts[0] + "/" : "/";
-        document.write('<base href="' + root + '">');
-      })();
+      // GitHub Pages sert cette page à n'importe quelle adresse : la base ci-dessus pointe vers la racine du site.
+      // En local (localhost, autre domaine), on la ramène à la racine du serveur.
+      if (!location.hostname.endsWith("github.io")) document.querySelector("base").href = "/";
     </script>
     <title>Page introuvable — Serigne MBAYE</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg" />

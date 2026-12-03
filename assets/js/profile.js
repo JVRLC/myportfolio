@@ -1,6 +1,8 @@
-// profile.yml reste local (non versionné) ; le site en ligne utilise profile.example.yml.
-fetch("assets/data/profile.yml")
-  .then((response) => (response.ok ? response : fetch("assets/data/profile.example.yml")))
+// profile.yml reste local (non versionné) ; le site en ligne utilise directement profile.example.yml.
+const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+const publicProfile = "assets/data/profile.example.yml";
+fetch(isLocal ? "assets/data/profile.yml" : publicProfile)
+  .then((response) => (response.ok || !isLocal ? response : fetch(publicProfile)))
   .then((response) => {
     if (!response.ok) throw new Error("Impossible de charger le profil");
     return response.text();
