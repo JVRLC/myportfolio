@@ -9,3 +9,9 @@ Thumbs.db
 *.log
 *.tmp
 *~
+
+# Réglages locaux de l’éditeur
+.vscode/
+
+# Profil personnel (non versionné) : voir assets/data/profile.example.yml
+assets/data/profile.yml

@@ -33,7 +33,8 @@ assets/
     main.js                Listes de projets et d’articles, animations
     article-viewer.js      Rendu des articles (Markdown, sommaire, code, Mermaid)
   data/
-    profile.yml            Identité, contacts, disponibilité, CV
+    profile.yml            Identité, contacts, disponibilité, CV (local, non versionné)
+    profile.example.yml    Version publique utilisée en ligne
     projects.js            Liste des projets
     articles.js            Liste des articles
   fonts/                   Junicode (titres), licence OFL incluse
@@ -45,7 +46,11 @@ assets/
 
 ## Modifier les informations personnelles
 
-Tout se trouve dans `assets/data/profile.yml` :
+Tout se trouve dans `assets/data/profile.yml`. Ce fichier reste **local** : il
+est ignoré par Git et n’est jamais envoyé sur GitHub. Le site en ligne lit à la
+place `assets/data/profile.example.yml`, une version publique sans e-mail.
+Pour démarrer sur une nouvelle machine : copier `profile.example.yml` en
+`profile.yml`, puis le compléter.
 
 - `name`, `email` et les liens `social` sont appliqués sur toutes les pages ;
 - `availability` : phrase du badge vert en haut de l’accueil

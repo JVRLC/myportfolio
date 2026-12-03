@@ -1,6 +1,8 @@
+// profile.yml reste local (non versionné) ; le site en ligne utilise profile.example.yml.
 fetch("assets/data/profile.yml")
+  .then((response) => (response.ok ? response : fetch("assets/data/profile.example.yml")))
   .then((response) => {
-    if (!response.ok) throw new Error("Impossible de charger profile.yml");
+    if (!response.ok) throw new Error("Impossible de charger le profil");
     return response.text();
   })
   .then((yaml) => applyProfile(window.jsyaml.load(yaml)))
