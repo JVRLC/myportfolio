@@ -27,18 +27,4 @@ export const articles = [
     image: { light: "assets/images/shots/article-odoo-light.jpg", dark: "assets/images/shots/article-odoo-dark.jpg" },
     url: "article.html?slug=odoo-api-xml-rpc-json-2",
   },
-  {
-    slug: "qm",
-    date: "1 juillet 2026",
-    datetime: "2026-07-01",
-    author: "Serigne MBAYE",
-    source: "Publication personnelle",
-    language: "🇫🇷",
-    tags: ["Agents IA", "Open source", "Productivité"],
-    title: "QM — Un agent harness open source",
-    description:
-      "Présentation de QM, un outil conçu pour permettre aux équipes de travailler avec une flotte d’agents.",
-    image: "assets/images/covers/qm-cover.svg",
-    url: "article.html?slug=qm",
-  },
 ];

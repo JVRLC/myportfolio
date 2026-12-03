@@ -7,7 +7,6 @@ export const projects = [
     technologies: ["Agents IA", "Open source"],
     links: [
       { label: "Code source", url: "https://github.com/yc-software/qm", icon: "fa-brands fa-github" },
-      { label: "Lire l’article", url: "article.html?slug=qm", icon: "fa-regular fa-file-lines" },
     ],
   },
   {
