@@ -1,4 +1,4 @@
-import { articles } from "./articles.js";
+import { articles } from "../data/articles.js";
 
 const content = document.querySelector("#article-content");
 const articleHeader = document.querySelector("#article-header");
@@ -37,8 +37,9 @@ function renderArticle(markdown) {
   document.querySelector("#article-reading-time").textContent = `${readingTime} min de lecture`;
   renderTags();
 
-  if (metadata.image) {
-    articleCover.src = metadata.image;
+  // Pas de couverture en tête d'article : le visuel réel est déjà dans le contenu.
+  if (metadata.cover) {
+    articleCover.src = metadata.cover;
     articleCover.alt = `Illustration de l’article « ${metadata.title} »`;
     articleCover.hidden = false;
   }
@@ -46,10 +47,74 @@ function renderArticle(markdown) {
   articleHeader.hidden = false;
   document.title = `${metadata.title} — ${metadata.author}`;
   renderOdooEvolutionVisual();
+  renderSharepointPipelineVisual();
   renderTableOfContents();
   renderArticleNavigation();
   updateMetadata();
   renderMermaidDiagrams().finally(enhanceCodeBlocks);
+}
+
+function renderSharepointPipelineVisual() {
+  if (metadata.slug !== "pipeline-odoo-sharepoint") return;
+
+  const architectureHeading = [...content.querySelectorAll("h2")].find(
+    (heading) => heading.textContent.trim() === "L’architecture générale",
+  );
+  if (!architectureHeading) return;
+
+  const visual = document.createElement("figure");
+  visual.className = "sharepoint-pipeline-visual";
+  visual.setAttribute(
+    "aria-label",
+    "Pipeline automatisé allant d’Odoo vers SharePoint",
+  );
+  visual.innerHTML = `
+    <div class="pipeline-orchestrator">
+      <span class="pipeline-status" aria-hidden="true"></span>
+      <div><small>ORCHESTRATION</small><strong>Prefect</strong></div>
+      <p>Planifie · supervise · relance</p>
+    </div>
+    <div class="pipeline-track" aria-hidden="true"><span></span></div>
+    <div class="pipeline-stages">
+      <section class="pipeline-stage pipeline-stage-source">
+        <span class="pipeline-step">01</span>
+        <div class="pipeline-stage-icon"><i class="fa-solid fa-cubes"></i></div>
+        <small>SOURCE</small>
+        <h3>Odoo CRM</h3>
+        <p>Données commerciales</p>
+        <div class="pipeline-tool">Loaders Python</div>
+      </section>
+      <div class="pipeline-connector" aria-hidden="true"><span></span></div>
+      <section class="pipeline-stage pipeline-stage-transform">
+        <span class="pipeline-step">02</span>
+        <div class="pipeline-stage-icon"><i class="fa-solid fa-database"></i></div>
+        <small>PRÉPARATION</small>
+        <h3>PostgreSQL</h3>
+        <p>Centralisation et contrôle</p>
+        <div class="pipeline-tool">Python · pandas</div>
+      </section>
+      <div class="pipeline-connector" aria-hidden="true"><span></span></div>
+      <section class="pipeline-stage pipeline-stage-document">
+        <span class="pipeline-step">03</span>
+        <div class="pipeline-stage-icon"><i class="fa-solid fa-file-excel"></i></div>
+        <small>PRODUCTION</small>
+        <h3>Classeur Excel</h3>
+        <p>Généré en mémoire</p>
+        <div class="pipeline-tool">openpyxl</div>
+      </section>
+      <div class="pipeline-connector" aria-hidden="true"><span></span></div>
+      <section class="pipeline-stage pipeline-stage-delivery">
+        <span class="pipeline-step">04</span>
+        <div class="pipeline-stage-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        <small>DIFFUSION</small>
+        <h3>SharePoint</h3>
+        <p>Reporting disponible</p>
+        <div class="pipeline-tool">Microsoft Graph</div>
+      </section>
+    </div>
+    <figcaption>Une chaîne unique, de la donnée métier au document utilisé par les équipes.</figcaption>
+  `;
+  architectureHeading.after(visual);
 }
 
 async function enhanceCodeBlocks() {
@@ -236,7 +301,8 @@ function configureArticleLink(link, article, label) {
 }
 
 function updateMetadata() {
-  const absoluteImage = metadata.image ? new URL(metadata.image, window.location.href).href : "";
+  const ogImage = typeof metadata.image === "string" ? metadata.image : metadata.image?.light;
+  const absoluteImage = ogImage ? new URL(ogImage, window.location.href).href : "";
   setMeta("#meta-description", metadata.description);
   setMeta("#og-title", metadata.title);
   setMeta("#og-description", metadata.description);
@@ -261,22 +327,21 @@ async function renderMermaidDiagrams() {
   const blocks = [...content.querySelectorAll("pre code.language-mermaid")];
   if (blocks.length === 0) return;
   const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+  const css = getComputedStyle(document.documentElement);
+  const v = (name) => css.getPropertyValue(name).trim();
   mermaid.initialize({
     startOnLoad: false,
     theme: "base",
-    look: "handDrawn",
-    handDrawnSeed: 18,
     securityLevel: "strict",
     flowchart: { curve: "basis", nodeSpacing: 30, rankSpacing: 38 },
     themeVariables: {
-      fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-      fontSize: "15px",
-      primaryColor: "#f0ecfb",
-      primaryTextColor: "#37236f",
-      primaryBorderColor: "#9b87d1",
-      lineColor: "#8b7bb8",
-      secondaryColor: "#ffffff",
-      tertiaryColor: "#faf9fd",
+      fontFamily: v("--sans"), fontSize: "15px",
+      primaryColor: v("--surface-2"), primaryTextColor: v("--ink"), primaryBorderColor: v("--line-2"),
+      lineColor: v("--line-2"), secondaryColor: v("--surface"), tertiaryColor: v("--surface"),
+      background: v("--surface"), mainBkg: v("--surface-2"), nodeBorder: v("--line-2"),
+      clusterBkg: v("--surface"), clusterBorder: v("--line"), edgeLabelBackground: v("--surface"),
+      actorBkg: v("--surface-2"), actorBorder: v("--line-2"), actorTextColor: v("--ink"),
+      signalColor: v("--ink-2"), signalTextColor: v("--ink"), noteBkgColor: v("--surface"), noteBorderColor: v("--line-2"),
     },
   });
   blocks.forEach((block) => {
