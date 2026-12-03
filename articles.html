@@ -32,14 +32,15 @@
         </div>
       </nav>
       <main>
-        <header class="container page-hero">
-          <h1 class="title title-lg" data-reveal>Notes de <em>terrain</em></h1>
-          <p class="lead soft" data-reveal>Des retours d’expérience sur les pipelines, les API et les outils que j’utilise au quotidien.</p>
-        </header>
-        <section class="container">
-          <div class="card-grid" id="articles-list"></div>
+        <div class="list-page">
+          <header class="list-head">
+            <h1 class="title title-hello" data-reveal>Mes <em>articles</em></h1>
+            <p class="lead soft" data-reveal>Des retours d’expérience sur les pipelines, les API et les outils que j’utilise au quotidien.</p>
+            <p class="list-count" id="articles-count" data-reveal></p>
+          </header>
+          <ol class="posts" id="articles-list"></ol>
           <p class="empty-message" id="articles-empty" hidden>Aucun article pour le moment.</p>
-        </section>
+        </div>
       </main>
       <footer class="footer">
         <div class="container">

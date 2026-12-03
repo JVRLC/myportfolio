@@ -30,32 +30,27 @@ function images(image, alt) {
   });
 }
 
-function media(href, image, alt, className = "card-media") {
-  const link = el("a", className);
-  link.href = href;
-  link.tabIndex = -1;
-  link.append(...images(image, alt));
-  return link;
-}
-
-/* ---------- Articles ---------- */
+/* ---------- Articles : liste numérotée ---------- */
+const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
 const articlesList = document.querySelector("#articles-list");
 if (articlesList) {
-  const limit = Number(articlesList.dataset.limit) || articles.length;
-  const shown = articles.slice(0, limit);
-  document.querySelector("#articles-empty")?.toggleAttribute("hidden", shown.length > 0);
-  shown.forEach((article) => {
-    const card = el("article", "card");
-    card.dataset.reveal = "";
-    const body = el("div", "card-body");
-    const title = el("h3");
-    const link = el("a", "", article.title);
+  document.querySelector("#articles-empty")?.toggleAttribute("hidden", articles.length > 0);
+  const count = document.querySelector("#articles-count");
+  if (count) count.textContent = plural(articles.length, "article");
+  articles.forEach((article, index) => {
+    const item = el("li");
+    item.dataset.reveal = "";
+    const link = el("a", "post");
     link.href = article.url;
-    title.append(link);
-    body.append(el("p", "card-meta", `${article.date} · ${article.author}`), title, el("p", "", article.description), chips(article.tags));
-    if (article.image) card.append(media(article.url, article.image, `Couverture de l’article « ${article.title} »`));
-    card.append(body);
-    articlesList.append(card);
+    const main = el("span", "post-main");
+    main.append(el("strong", "post-title", article.title), el("span", "post-desc", article.description));
+    const tags = el("span", "post-tags", article.tags.slice(0, 4).join(" · "));
+    main.append(tags);
+    const date = el("time", "post-date", article.date);
+    date.dateTime = article.datetime;
+    link.append(el("span", "post-num", String(index + 1).padStart(2, "0")), main, date);
+    item.append(link);
+    articlesList.append(item);
   });
 }
 
@@ -77,42 +72,62 @@ if (recentItem && latest) {
   recentItem.append(link);
 }
 
-/* ---------- Projets (lignes alternées) ---------- */
+/* ---------- Projets : cartes compactes ---------- */
+const EXTERNAL =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 const projectsList = document.querySelector("#projects-list");
 if (projectsList) {
   document.querySelector("#projects-empty")?.toggleAttribute("hidden", projects.length > 0);
-  projects.forEach((project, index) => {
-    const row = el("article", "project-row");
-    const text = el("div", "project-text");
-    text.dataset.reveal = "";
-    const title = el("h2", "", project.title);
-    if (project.featured) title.append(el("span", "badge", "Interactif"));
-    text.append(el("span", "project-num", String(index + 1).padStart(2, "0")), title, el("p", "", project.description), chips(project.technologies));
-    if (project.links.length) {
-      const actions = el("div", "btn-row");
-      project.links.forEach((item, i) => {
-        const link = el("a", i === 0 ? "btn btn-primary" : "btn", item.label);
-        link.href = item.url;
-        if (i === 0) link.insertAdjacentHTML("beforeend", ARROW);
-        if (item.url.startsWith("http")) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
-        actions.append(link);
-      });
-      text.append(actions);
-    }
-    row.append(text);
+  const count = document.querySelector("#projects-count");
+  if (count) count.textContent = plural(projects.length, "projet");
+  projects.forEach((project) => {
+    const card = el("article", "proj");
+    card.dataset.reveal = "";
+    const href = project.links[0]?.url;
+    const external = href?.startsWith("http");
+    const openIn = (link, url) => {
+      if (url.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    };
     if (project.image) {
-      const box = el("div", "project-media");
-      box.dataset.reveal = "";
-      const href = project.links[0]?.url;
-      const frame = href ? media(href, project.image, `Aperçu du projet ${project.title}`, "shot") : el("figure", "shot");
-      if (!href) frame.append(...images(project.image, `Aperçu du projet ${project.title}`));
-      box.append(frame);
-      row.append(box);
+      const frame = href ? el("a", "proj-media") : el("div", "proj-media");
+      if (href) {
+        frame.href = href;
+        frame.tabIndex = -1;
+        openIn(frame, href);
+      }
+      frame.append(...images(project.image, `Aperçu du projet ${project.title}`));
+      card.append(frame);
     }
-    projectsList.append(row);
+    const body = el("div", "proj-body");
+    const title = el("h2", "proj-title");
+    if (href) {
+      const link = el("a", "", project.title);
+      link.href = href;
+      openIn(link, href);
+      if (external) link.insertAdjacentHTML("beforeend", EXTERNAL);
+      title.append(link);
+    } else title.textContent = project.title;
+    body.append(title, el("p", "proj-desc", project.description), chips(project.technologies));
+    if (project.links.length) {
+      const links = el("div", "proj-links");
+      project.links.forEach((item) => {
+        const link = el("a", "proj-link", item.label);
+        link.href = item.url;
+        openIn(link, item.url);
+        if (item.icon) {
+          const icon = el("i", item.icon);
+          icon.setAttribute("aria-hidden", "true");
+          link.prepend(icon);
+        }
+        links.append(link);
+      });
+      body.append(links);
+    }
+    card.append(body);
+    projectsList.append(card);
   });
 }
 

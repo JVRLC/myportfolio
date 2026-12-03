@@ -32,14 +32,15 @@
         </div>
       </nav>
       <main>
-        <header class="container page-hero">
-          <h1 class="title title-lg" data-reveal>Ce que j’ai <em>construit</em></h1>
-          <p class="lead soft" data-reveal>Une sélection de projets en data engineering, en BI et en développement, du pipeline de production à l’outil open source.</p>
-        </header>
-        <section class="container">
-          <div class="project-rows" id="projects-list"></div>
+        <div class="list-page">
+          <header class="list-head">
+            <h1 class="title title-hello" data-reveal>Mes <em>projets</em></h1>
+            <p class="lead soft" data-reveal>Des outils et des expériences en data, en automatisation et en développement web.</p>
+            <p class="list-count" id="projects-count" data-reveal></p>
+          </header>
+          <div class="proj-grid" id="projects-list"></div>
           <p class="empty-message" id="projects-empty" hidden>Aucun projet pour le moment.</p>
-        </section>
+        </div>
       </main>
       <footer class="footer">
         <div class="container">
