@@ -274,6 +274,48 @@ a.shot:hover img { transform: scale(1.015); }
 .proj-link:hover { transform: scale(1.04); }
 .proj-link i { font-size: .8rem; }
 
+/* 7 bis. Page 404 : le car rapide perdu ------------------------------------ */
+.lost { display: grid; gap: 2.2rem; width: 100%; max-width: 46rem; margin-inline: auto; padding: 2rem 1.5rem 1rem; }
+.lost-scene { position: relative; height: 240px; overflow: hidden; background: var(--surface); border: 2px solid var(--dark); border-radius: .9rem; }
+.lost-sun { position: absolute; top: -40px; right: 40px; width: 260px; height: 260px; }
+.lost-sun span { position: absolute; top: 50%; left: 50%; border: solid var(--coral); border-radius: 50%; transform: translate(-50%, -50%); }
+.lost-sun span:nth-child(1) { width: 60px; height: 60px; border-width: 30px; }
+.lost-sun span:nth-child(2) { width: 120px; height: 120px; border-width: 10px; opacity: .8; }
+.lost-sun span:nth-child(3) { width: 180px; height: 180px; border-width: 8px; opacity: .5; }
+.lost-sun span:nth-child(4) { width: 250px; height: 250px; border-width: 6px; opacity: .25; }
+.lost-trees { position: absolute; right: 0; bottom: 46px; left: 0; height: 120px; overflow: hidden; }
+.lost-trees-track { display: flex; align-items: flex-end; width: max-content; animation: trees 14s linear infinite; }
+.tree { display: block; margin-right: 70px; color: var(--dark); opacity: .85; }
+.tree svg { display: block; width: 80px; height: auto; }
+.tree.t1 svg { width: 56px; opacity: .6; }
+.tree.t2 svg { width: 100px; opacity: .75; }
+.lost-road { position: absolute; right: 0; bottom: 0; left: 0; height: 48px; background: var(--dark); }
+.lost-road::after { position: absolute; top: 50%; right: 0; left: 0; height: 3px; background: repeating-linear-gradient(90deg, var(--paper) 0 22px, transparent 22px 44px); content: ""; opacity: .7; animation: road-lines .6s linear infinite; }
+.lost-bus { position: absolute; bottom: 22px; left: 46%; padding: 0; background: none; border: 0; cursor: pointer; animation: bob .35s ease-in-out infinite alternate; }
+.lost-bus img { display: block; width: 170px; height: auto; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .25)); }
+.lost-bus.honk { animation: honk .5s var(--ease), bob .35s ease-in-out .5s infinite alternate; }
+.lost-sign { position: absolute; top: -34px; left: 50%; width: 190px; overflow: hidden; padding: .2rem 0; color: #f2f0e3; background: #2e2e2e; border: 2px solid var(--coral); border-radius: .4rem; font: 700 .7rem/1.2 var(--mono); letter-spacing: .06em; white-space: nowrap; transform: translateX(-50%); }
+.lost-sign-track { display: inline-block; padding-left: 100%; animation: sign 9s linear infinite; }
+.lost-bubble { position: absolute; top: 18%; right: calc(100% + 12px); padding: .45rem .8rem; color: var(--paper); background: var(--dark); border-radius: .8rem; font-size: .85rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(6px) scale(.9); transform-origin: right center; transition: opacity .2s, transform .2s var(--ease); }
+.lost-bubble::after { position: absolute; top: 50%; left: 100%; border: 7px solid transparent; border-left-color: var(--dark); content: ""; transform: translateY(-50%); }
+.lost-bubble.show { opacity: 1; transform: none; }
+.lost-text { display: grid; gap: 1.1rem; justify-items: start; }
+.lost-code { padding: .2rem .7rem; color: var(--coral); background: var(--subtle); border-radius: 999px; font: 600 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.lost-hint { color: var(--soft); font-size: .85rem; }
+.lost-hint span { margin-left: .4rem; color: var(--coral); font-weight: 600; }
+@keyframes trees { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes road-lines { to { background-position-x: 44px; } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes honk { 0% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-16px) rotate(-3deg); } 60% { transform: translateY(0) rotate(2deg); } 80% { transform: translateY(-5px) rotate(0); } 100% { transform: translateY(0); } }
+@keyframes sign { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (max-width: 640px) {
+  .lost-scene { height: 200px; }
+  .lost-bus { left: 44%; }
+  .lost-bubble { font-size: .75rem; white-space: normal; width: 9rem; }
+  .lost-bus img { width: 130px; }
+  .lost-sun { right: -40px; }
+}
+
 /* 8. Lecture d'un article ------------------------------------------------- */
 .reading-progress { position: fixed; top: 0; right: 0; left: 0; z-index: 100; height: 3px; }
 .reading-progress span { display: block; width: 0; height: 100%; background: var(--coral); }
@@ -443,3 +485,21 @@ a.shot:hover img { transform: scale(1.015); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-reveal] { opacity: 1; filter: none; transform: none; }
 }
+
+/* Page 404 : jeu « Car rapide : la ligne 404 » (game-404.js) */
+.lost-scene.game-ready { height: 280px; cursor: pointer; touch-action: manipulation; user-select: none; }
+.lost-scene.game-ready > :not(.lost-canvas, .game-ui) { display: none; }
+.lost-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.game-ui { position: absolute; inset: 0; pointer-events: none; }
+.game-hud { position: absolute; top: .8rem; left: .9rem; display: flex; gap: .5rem; }
+.game-hud span, .game-best { padding: .2rem .65rem; color: var(--paper); background: var(--dark); border-radius: 999px; font: 600 .78rem var(--mono); }
+.game-best { position: absolute; top: .8rem; right: .9rem; }
+.game-best:empty { display: none; }
+.game-panel { position: absolute; top: 50%; left: 36%; display: grid; justify-items: center; gap: .55rem; width: min(90%, 22rem); padding: 1.1rem 1.2rem; text-align: center; background: color-mix(in srgb, var(--paper) 92%, transparent); border: 2px solid var(--dark); border-radius: .9rem; transform: translate(-50%, -42%); pointer-events: auto; backdrop-filter: blur(4px); }
+.game-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.05; }
+.game-sub { color: var(--soft); font-size: .88rem; line-height: 1.4; }
+.game-start { padding: .65rem 1.2rem; }
+.game-keys { color: var(--soft); font-size: .75rem; }
+.game-talk { position: absolute; top: 2.9rem; right: 22%; padding: .4rem .75rem; color: var(--paper); background: var(--dark); border-radius: .8rem; font-size: .85rem; font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s var(--ease); }
+.game-talk.show { opacity: 1; transform: none; }
+@media (max-width: 640px) { .lost-scene.game-ready { height: 240px; } .game-panel { left: 50%; } .game-talk { right: 8%; font-size: .75rem; } }
