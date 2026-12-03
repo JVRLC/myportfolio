@@ -5,13 +5,13 @@ personal:
   name: "Serigne MBAYE"
   initials: "SM"
   casquette: "Data Analyst"
-  email: "serigne.mbaye@gmail.com"
+  email: "ssalioub.mbaye@gmail.com"
   bio: "Étudiant ingénieur en science de la donnée à l’ENSAR, avec un an d’expérience en Data Analyst et Data Engineering en entreprise."
   # Phrase affichée dans le badge vert en haut de l’accueil (laisser vide pour le masquer).
   # Exemple : "Disponible pour un stage de 3 mois à partir d’avril 2027"
   availability: "En recherche : stage de 3 mois dès mai 2027, puis alternance de 2 ans à la rentrée 2027 · Data Analyse & Data Engineering"
   # Chemin du CV en PDF (ex. "assets/cv-serigne-mbaye.pdf"). Vide = bouton masqué.
-  cv: ""
+  cv: "assets/docs/cv-serigne-mbaye.pdf"
 
 social:
   github: "https://github.com/JVRLC"
