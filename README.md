@@ -48,7 +48,7 @@ assets/
 
 Tout se trouve dans `assets/data/profile.yml`. Ce fichier reste **local** : il
 est ignoré par Git et n’est jamais envoyé sur GitHub. Le site en ligne lit à la
-place `assets/data/profile.example.yml`, une version publique sans e-mail.
+place `assets/data/profile.example.yml`, la version publique (e-mail de contact compris).
 Pour démarrer sur une nouvelle machine : copier `profile.example.yml` en
 `profile.yml`, puis le compléter.
 

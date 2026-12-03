@@ -1,11 +1,11 @@
 # Profil public de secours (versionné).
 # Copie ce fichier en profile.yml pour tes informations locales ; profile.yml n’est pas envoyé sur GitHub.
-# Sans e-mail ici, les liens « Me contacter » sont masqués sur le site en ligne.
+# L’e-mail ci-dessous est public : il alimente les boutons « Me contacter » du site en ligne.
 personal:
   name: "Serigne MBAYE"
   initials: "SM"
   casquette: "Data Analyst"
-  email: ""
+  email: "serigne.mbaye@gmail.com"
   bio: "Étudiant ingénieur en science de la donnée à l’ENSAR, avec un an d’expérience en Data Analyst et Data Engineering en entreprise."
   # Phrase affichée dans le badge vert en haut de l’accueil (laisser vide pour le masquer).
   # Exemple : "Disponible pour un stage de 3 mois à partir d’avril 2027"
