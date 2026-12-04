@@ -38,11 +38,18 @@ assets/
     projects.js            Liste des projets
     articles.js            Liste des articles
   fonts/                   Junicode (titres), licence OFL incluse
+  docs/                    CV en PDF
   images/
     brand/                 Avatar, car rapide, favicon, image de partage
-    covers/                Couvertures dessinées
-    shots/                 Captures (versions claire et sombre)
+    articles/<article>/    Couverture et schémas de chaque article
+    projects/              Captures des projets (versions claire et sombre)
+  videos/articles/         Vidéos intégrées aux articles
+
+_sources/                  Originaux bruts (PNG 4K, vidéos) : local, non versionné
 ```
+
+Les images publiées sont redimensionnées (1600 px de large, WebP ou JPEG) ;
+les fichiers d’origine restent dans `_sources/`, ignoré par Git.
 
 ## Modifier les informations personnelles
 
@@ -56,7 +63,7 @@ Pour démarrer sur une nouvelle machine : copier `profile.example.yml` en
 - `availability` : phrase du badge vert en haut de l’accueil
   (par exemple « Disponible pour un stage à partir d’avril 2027 »).
   Laisser vide pour masquer le badge ;
-- `cv` : chemin du CV en PDF (par exemple `assets/cv-serigne-mbaye.pdf`).
+- `cv` : chemin du CV en PDF (par exemple `assets/docs/cv-serigne-mbaye.pdf`).
   Laisser vide pour masquer le bouton « Télécharger mon CV ».
 
 Les expériences, la formation et les compétences se modifient directement dans
@@ -77,7 +84,7 @@ Les expériences, la formation et les compétences se modifient directement dans
   tags: ["Python", "Data"],
   title: "Titre de mon article",
   description: "Une phrase courte qui présente l’article.",
-  image: "assets/images/covers/mon-article.svg",
+  image: "assets/images/articles/mon-article/cover.webp",
   url: "article.html?slug=mon-article",
 },
 ```
@@ -93,7 +100,7 @@ Ajouter une entrée dans `assets/data/projects.js` :
 ```js
 {
   title: "Nom du projet",
-  image: "assets/images/covers/mon-projet.svg",
+  image: "assets/images/projects/mon-projet.webp",
   description: "Une courte description du projet.",
   technologies: ["Python", "PostgreSQL"],
   links: [
@@ -110,10 +117,21 @@ Le premier lien devient le bouton principal.
 Image :
 
 ```md
-![Description de l’image](assets/images/mon-image.jpg)
+![Description de l’image](assets/images/articles/mon-article/schema.webp)
 ```
 
 Diagramme Mermaid (dessiné automatiquement, aux couleurs du site) :
+
+Vidéo :
+
+```html
+<figure class="article-video">
+  <video controls preload="none" playsinline poster="assets/images/articles/mon-article/cover.webp">
+    <source src="assets/videos/articles/mon-article.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Légende de la vidéo.</figcaption>
+</figure>
+```
 
 ````md
 ```mermaid

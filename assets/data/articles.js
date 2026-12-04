@@ -10,7 +10,7 @@ export const articles = [
     title: "Comment j’ai automatisé l’intégration de mes données dans SharePoint",
     description:
       "Retour d’expérience sur un pipeline reliant Odoo, PostgreSQL, Python et Microsoft Graph pour publier automatiquement des reportings dans SharePoint.",
-    image: { light: "assets/images/shots/article-sharepoint-light.jpg", dark: "assets/images/shots/article-sharepoint-dark.jpg" },
+    image: { light: "assets/images/articles/odoo-sharepoint/cover-light.jpg", dark: "assets/images/articles/odoo-sharepoint/cover-dark.jpg" },
     url: "article.html?slug=pipeline-odoo-sharepoint",
   },
   {
@@ -24,7 +24,7 @@ export const articles = [
     title: "Sous le capot des API externes Odoo : de XML-RPC à JSON-2",
     description:
       "Comprendre pourquoi le protocole évolue de XML-RPC à JSON-2 tandis que l’ORM reste la véritable interface d’intégration d’Odoo.",
-    image: { light: "assets/images/shots/article-odoo-light.jpg", dark: "assets/images/shots/article-odoo-dark.jpg" },
+    image: { light: "assets/images/articles/odoo-api/cover-light.jpg", dark: "assets/images/articles/odoo-api/cover-dark.jpg" },
     url: "article.html?slug=odoo-api-xml-rpc-json-2",
   },
 ];

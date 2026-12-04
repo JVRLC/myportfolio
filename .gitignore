@@ -15,3 +15,6 @@ Thumbs.db
 
 # Profil personnel (non versionné) : voir assets/data/profile.example.yml
 assets/data/profile.yml
+
+# Fichiers sources bruts (vidéos, schémas en haute définition) : jamais publiés
+_sources/
