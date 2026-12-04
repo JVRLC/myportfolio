@@ -213,6 +213,10 @@ a.shot:hover img { transform: scale(1.015); }
 .row-logo { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border: 2px solid var(--dark); border-radius: 50%; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
 .row-logo.coral { color: #2e2e2e; background: var(--coral); }
 .row-logo.dark { color: var(--paper); background: var(--dark); }
+.row-logo.is-img { overflow: hidden; background: #fff; }
+.row-logo.is-img img { width: 80%; height: 80%; object-fit: contain; }
+.row-logo.on-dark { background: #1f2a2a; }
+.row-logo.on-dark img { width: 100%; height: 100%; }
 .row-main { display: grid; gap: .05rem; min-width: 0; }
 .row-main strong { font-weight: 700; }
 .row-main span { color: var(--soft); font-size: .9rem; }
