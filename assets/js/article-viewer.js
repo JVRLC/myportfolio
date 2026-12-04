@@ -133,6 +133,8 @@ async function enhanceCodeBlocks() {
 
   const languageNames = {
     python: "Python",
+    powershell: "PowerShell",
+    dax: "DAX",
     json: "JSON",
     http: "HTTP",
     text: "Texte",
